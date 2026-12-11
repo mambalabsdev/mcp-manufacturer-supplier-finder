@@ -6,6 +6,8 @@
 
 An MCP server for the Mamba Labs Manufacturer and Supplier Finder actor on Apify. Give it a product and a country. It searches Google for manufacturers, wholesalers, and distributors, reads each company's own website, and returns only the companies whose pages say they make, wholesale, or distribute the product, with the quoted text and the page as evidence.
 
+![Manufacturer and Supplier Finder output sample](docs/screenshots/manufacturer-supplier-finder.png)
+
 ## What's Inside
 
 - [What it does](#what-it-does)
