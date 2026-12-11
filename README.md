@@ -83,6 +83,7 @@ Every buyer facing input of the actor, unchanged. Omitted inputs take the actor'
 | `role` | string | any (default), manufacturer, wholesaler, or distributor |
 | `max_results` | string | 1 to 100. Default 20 |
 | `require_product_mention` | string | true (default) or false |
+| `include_website_contacts` | string | false (default). true adds phone, emails, certifications, `offers_private_label`, and `moq_text` from up to 3 pages of each supplier's site |
 | `extra_keywords` | array | Up to 5 extra search words |
 | `exclude_domains` | array | Domains never to return |
 | `max_charge_usd` | string | Optional cap on the whole run, website checks included |

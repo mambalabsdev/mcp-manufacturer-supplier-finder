@@ -203,7 +203,7 @@ server.registerTool(
   {
     title: "Find manufacturers and suppliers",
     description:
-      "Find manufacturers, wholesalers, and distributors for a product in one of 20 countries. Give product (for example cast iron cookware) and optionally country, role, and max_results. The actor searches Google, checks each company's own website with the Mamba Labs Website Phrase and Business Model Classifier, and returns one row per supplier: company_name, domain, website_url, roles_detected, product_evidence_text and role_evidence_text quoted from the site with their page URLs, and a 0.6 to 0.95 confidence. Directories, marketplaces, and social networks are never returned. When nothing qualifies, one free summary row says why. A run that does not succeed is returned as an error with its run ID. Read-only; requires an APIFY_TOKEN; Apify charges per supplier returned plus the classifier's price per site checked.",
+      "Find manufacturers, wholesalers, and distributors for a product in one of 20 countries. Give product (for example cast iron cookware) and optionally country, role, and max_results. The actor searches Google, checks each company's own website with the Mamba Labs Website Phrase and Business Model Classifier, and returns one row per supplier: company_name, domain, website_url, roles_detected, product_evidence_text and role_evidence_text quoted from the site with their page URLs, and a 0.6 to 0.95 confidence. With include_website_contacts true, each row also carries phone, emails, certifications, offers_private_label with its quote, and moq_text, read from up to 3 pages of the supplier's site at no extra charge. Directories, marketplaces, and social networks are never returned. When nothing qualifies, one free summary row says why. A run that does not succeed is returned as an error with its run ID. Read-only; requires an APIFY_TOKEN; Apify charges per supplier returned plus the classifier's price per site checked.",
     annotations: {
       title: "Find manufacturers and suppliers",
       readOnlyHint: false,
@@ -217,6 +217,7 @@ server.registerTool(
       role: z.enum(["any", "manufacturer", "wholesaler", "distributor"]).optional().describe("Supplier type to search for and return. Default any."),
       max_results: z.string().optional().describe("Most supplier rows to return, 1 to 100. Default 20. About twice this many company sites are checked."),
       require_product_mention: z.enum(["true", "false"]).optional().describe("true (default): return a company only when its own pages name the product."),
+      include_website_contacts: z.enum(["true", "false"]).optional().describe("false (default). true reads up to 3 pages of each returned supplier's site for phone, emails, certifications, private label offers, and minimum order. No extra charge; runs take longer."),
       extra_keywords: z.array(z.string()).optional().describe("Up to 5 extra search words, for example private label."),
       exclude_domains: z.array(z.string()).optional().describe("Company domains never to return."),
       max_charge_usd: z.string().optional().describe("Optional cap on the whole run, website checks included."),
